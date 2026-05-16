@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "default_agent": "map-ifc-orchestrator",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp"],
+      "enabled": true
+    }
+  },
+  "permission": {
+    "bash": {
+      "git config *": "allow",
+      "curl -s *": "allow",
+      "curl -sS *": "allow"
+    },
+    "external_directory": {
+      "~/Documents/**": "allow"
+    }
+  },
+  "agent": {
+    "map-ifc-orchestrator": {
+      "model": "anthropic/claude-sonnet-4-6",
+      "mode": "primary",
+      "description": "Orchestrator for cross-cutting map-ifc tasks. Delegates to mapbox-layer-builder, ifc-pipeline, threejs-mapbox-bridge, nextjs-map-ui."
+    },
+    "nextjs-map-ui": {
+      "model": "anthropic/claude-sonnet-4-6",
+      "mode": "subagent",
+      "description": "Next.js App Router UI specialist — client-only map boundaries, env vars, file upload routes, layer toggles, property inspectors."
+    },
+    "threejs-mapbox-bridge": {
+      "model": "anthropic/claude-sonnet-4-6",
+      "mode": "subagent",
+      "description": "three.js ↔ Mapbox custom layer bridge — MercatorCoordinate math, model matrices, shared WebGL context, depth, raycasting, performance."
+    },
+    "ifc-pipeline": {
+      "model": "anthropic/claude-sonnet-4-6",
+      "mode": "subagent",
+      "description": "IFC parsing, georeferencing (IfcSite), property sets, offline conversions (IFC → glTF / 3D Tiles)."
+    },
+    "mapbox-layer-builder": {
+      "model": "anthropic/claude-sonnet-4-6",
+      "mode": "subagent",
+      "description": "Mapbox style-spec layers and sources — fill-extrusion, line, circle, symbol, heatmap, expressions, clustering, feature-state."
+    }
+  }
+}
