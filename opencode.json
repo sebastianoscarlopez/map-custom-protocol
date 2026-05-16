@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["AGENTS.md"],
-  "default_agent": "map-ifc-orchestrator",
+  "default_agent": "map-orchestrator",
   "mcp": {
     "playwright": {
       "type": "local",
@@ -20,30 +20,29 @@
     }
   },
   "agent": {
-    "map-ifc-orchestrator": {
-      "model": "anthropic/claude-sonnet-4-6",
+    "map-orchestrator": {
       "mode": "primary",
-      "description": "Orchestrator for cross-cutting map-ifc tasks. Delegates to mapbox-layer-builder, ifc-pipeline, threejs-mapbox-bridge, nextjs-map-ui."
+      "description": "Orchestrator for cross-cutting map tasks. Delegates to maplibre-layer-builder, ifc-pipeline, threejs-maplibre-bridge, nextjs-map-ui, maplibre-custom-protocol."
     },
     "nextjs-map-ui": {
-      "model": "anthropic/claude-sonnet-4-6",
       "mode": "subagent",
       "description": "Next.js App Router UI specialist — client-only map boundaries, env vars, file upload routes, layer toggles, property inspectors."
     },
-    "threejs-mapbox-bridge": {
-      "model": "anthropic/claude-sonnet-4-6",
+    "threejs-maplibre-bridge": {
       "mode": "subagent",
-      "description": "three.js ↔ Mapbox custom layer bridge — MercatorCoordinate math, model matrices, shared WebGL context, depth, raycasting, performance."
+      "description": "three.js ↔ MapLibre custom layer bridge — MercatorCoordinate math, model matrices, shared WebGL context, depth, raycasting, performance."
     },
     "ifc-pipeline": {
-      "model": "anthropic/claude-sonnet-4-6",
       "mode": "subagent",
       "description": "IFC parsing, georeferencing (IfcSite), property sets, offline conversions (IFC → glTF / 3D Tiles)."
     },
-    "mapbox-layer-builder": {
-      "model": "anthropic/claude-sonnet-4-6",
+    "maplibre-layer-builder": {
       "mode": "subagent",
-      "description": "Mapbox style-spec layers and sources — fill-extrusion, line, circle, symbol, heatmap, expressions, clustering, feature-state."
+      "description": "MapLibre style-spec layers and sources — fill-extrusion, line, circle, symbol, heatmap, expressions, clustering, feature-state."
+    },
+    "maplibre-custom-protocol": {
+      "mode": "subagent",
+      "description": "MapLibre GL JS custom protocol handlers — addProtocol/removeProtocol, custom tile loading, offline/local sources, PMTiles, COG, custom vector/raster protocols."
     }
   }
 }
